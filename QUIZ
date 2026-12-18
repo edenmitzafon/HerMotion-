@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerMotion - מיתוס או עובדה?</title>
+    <!-- טעינת Tailwind CSS לעיצוב רספונסיבי ומודרני -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת פונט עברי נקי וקריא מ-Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- ספרייה ליצירת קוד QR בצד הלקוח -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        // הגדרת צבעי המותג HerMotion ב-Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heebo: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#b06c7a',   // ורוד עתיק
+                            dark: '#8c4a58',      // בורדו עדין
+                            light: '#f5ebee',     // ורוד פסטלי בהיר מאוד
+                            bg: '#faf6f7',        // רקע שמנת/אפרפר בהיר
+                            text: '#2d2326',      // טקסט כהה רך
+                            muted: '#6b5b60',     // טקסט משני
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #faf6f7;
+            color: #2d2326;
+            /* אנימציית רקע עדינה מאוד */
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(176, 108, 122, 0.08) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(140, 74, 88, 0.07) 0px, transparent 50%);
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* אנימציות כניסה רכות לכרטיסיות ולמשוב */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .btn-choice {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-choice:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        /* סגנון מותאם לקוד ה-QR */
+        #qrcode img {
+            margin: 0 auto;
+            border-radius: 12px;
+            border: 8px solid #ffffff;
+            box-shadow: 0 4px 15px rgba(140, 74, 88, 0.12);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-4 sm:p-6">
+
+    <!-- כותרת עליונה (לוגו HerMotion) -->
+    <header class="w-full max-w-lg flex items-center justify-between pt-2 pb-4">
+        <div class="flex items-center gap-2.5">
+            <!-- אייקון וקטורי עדין המייצג תנועה ובריאות נשית -->
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-dark flex items-center justify-center shadow-md shadow-brand-primary/20">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-brand-dark leading-none">HerMotion</h1>
+                <p class="text-xs font-medium text-brand-muted mt-0.5">מיתוס או עובדה?</p>
+            </div>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-light text-brand-dark border border-brand-primary/15">
+            בריאות נשים בתנועה
+        </span>
+    </header>
+
+    <!-- אזור התוכן המרכזי -->
+    <main class="w-full max-w-lg flex-1 flex flex-col justify-center my-auto">
+
+        <!-- 1. מסך פתיחה -->
+        <section id="welcome-screen" class="bg-white rounded-3xl p-7 sm:p-9 shadow-xl shadow-brand-dark/5 border border-brand-primary/10 text-center animate-fade-in">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-3xl bg-brand-light flex items-center justify-center">
+                <svg class="w-8 h-8 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-text mb-3">
+                זזות לבריאות — מה את באמת יודעת?
+            </h2>
+            <p class="text-brand-muted text-base sm:text-lg leading-relaxed mb-7">
+                שאלון קצר של 6 שאלות מבוססות-מחקר על פעילות גופנית, המחזור החודשי ובריאות נשים בגיל הפוריות.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 mb-8 text-xs font-medium text-brand-dark">
+                <span class="px-3 py-1.5 rounded-full bg-brand-bg border border-brand-primary/10">6 שאלות קצרות</span>
+                <span class="px-3 py-1.5 rounded-full bg-brand-bg border border-brand-primary/10">משוב והסבר מיידי</span>
+                <span class="px-3 py-1.5 rounded-full bg-brand-bg border border-brand-primary/10">כדקה מזמנך</span>
+            </div>
+            <button onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-brand-dark to-brand-primary text-white font-bold text-lg shadow-lg shadow-brand-primary/30 hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
+                מתחילים!
+            </button>
+        </section>
+
+        <!-- 2. מסך השאלון -->
+        <section id="quiz-screen" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-brand-dark/5 border border-brand-primary/10">
+            <!-- סרגל התקדמות ומספר שאלה -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-sm font-semibold mb-2">
+                    <span id="question-counter" class="text-brand-dark">שאלה 1 מתוך 6</span>
+                    <span id="score-badge" class="text-brand-muted text-xs bg-brand-bg px-2.5 py-1 rounded-full">ניקוד: 0</span>
+                </div>
+                <div class="w-full h-2.5 bg-brand-light rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-dark to-brand-primary rounded-full transition-all duration-500 ease-out" style="width: 16.66%"></div>
+                </div>
+            </div>
+
+            <!-- טקסט השאלה -->
+            <div id="question-container" class="min-h-[110px] flex items-center justify-center text-center mb-7">
+                <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-brand-text leading-snug">
+                    <!-- נטען דינמית -->
+                </h2>
+            </div>
+
+            <!-- כפתורי הבחירה: עובדה / מיתוס -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-2">
+                <button id="btn-fact" onclick="selectAnswer('עובדה')" class="btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-brand-primary/20 bg-white text-brand-text font-bold text-lg hover:border-brand-primary hover:bg-brand-light/50 focus:outline-none cursor-pointer shadow-sm">
+                    <span class="w-9 h-9 rounded-full bg-brand-light text-brand-dark flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </span>
+                    עובדה
+                </button>
+
+                <button id="btn-myth" onclick="selectAnswer('מיתוס')" class="btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-brand-primary/20 bg-white text-brand-text font-bold text-lg hover:border-brand-primary hover:bg-brand-light/50 focus:outline-none cursor-pointer shadow-sm">
+                    <span class="w-9 h-9 rounded-full bg-brand-light text-brand-dark flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </span>
+                    מיתוס
+                </button>
+            </div>
+
+            <!-- תיבת משוב והסבר (מוצגת לאחר לחיצה על תשובה) -->
+            <div id="feedback-box" class="hidden mt-6 p-5 rounded-2xl border animate-fade-in">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span id="feedback-icon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0"></span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="feedback-status" class="font-extrabold text-base"></span>
+                        <span id="feedback-correct-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                </div>
+                <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed mt-1"></p>
+
+                <button id="next-btn" onclick="nextQuestion()" class="w-full mt-5 py-3.5 px-5 rounded-xl bg-brand-dark text-white font-bold text-base shadow-md hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span id="next-btn-text">לשאלה הבאה</span>
+                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. מסך סיום ותוצאות -->
+        <section id="result-screen" class="hidden bg-white rounded-3xl p-7 sm:p-9 shadow-xl shadow-brand-dark/5 border border-brand-primary/10 text-center animate-fade-in">
+            <!-- מעגל הציון -->
+            <div class="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center rounded-full bg-brand-light border-4 border-brand-primary/30">
+                <div class="text-center">
+                    <span id="final-score-num" class="block text-4xl font-extrabold text-brand-dark leading-none">0</span>
+                    <span class="text-xs font-semibold text-brand-muted">מתוך 6</span>
+                </div>
+            </div>
+
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-brand-text mb-2">
+                כל הכבוד!
+            </h2>
+            <p id="result-subtitle" class="text-brand-dark font-semibold text-base sm:text-lg mb-5">
+                ענית נכון על 0 מתוך 6 שאלות!
+            </p>
+
+            <!-- מסר הסיום ברוח HerMotion -->
+            <div class="bg-brand-bg border border-brand-primary/15 rounded-2xl p-4 sm:p-5 mb-7">
+                <p class="text-brand-text font-medium text-sm sm:text-base leading-relaxed">
+                    "כל תנועה נחשבת — בכל מקום, בכל זמן ובהתאם להרגשה שלך."
+                </p>
+                <span class="block text-xs font-bold text-brand-primary mt-2">— צוות HerMotion</span>
+            </div>
+
+            <button onclick="restartQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-brand-dark to-brand-primary text-white font-bold text-lg shadow-lg shadow-brand-primary/30 hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
+                התחל מחדש
+            </button>
+        </section>
+
+    </main>
+
+    <!-- תחתית העמוד + כפתור שיתוף QR למרצה/מציגה -->
+    <footer class="w-full max-w-lg text-center pt-5 pb-2">
+        <button onclick="openQrModal()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-brand-muted hover:text-brand-dark bg-white/80 hover:bg-white px-4 py-2 rounded-full border border-brand-primary/15 shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+            </svg>
+            הצגת קוד QR לשיתוף
+        </button>
+        <p class="text-[11px] text-brand-muted/70 mt-2.5">HerMotion · זזות לבריאות · פעילות גופנית בקרב נשים בגיל הפוריות</p>
+    </footer>
+
+    <!-- מודאל להצגת/יצירת קוד QR -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fade-in" onclick="closeQrModal(event)">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 w-full max-w-sm shadow-2xl border border-brand-primary/15 text-center relative" onclick="event.stopPropagation()">
+            <button onclick="closeQrModal()" aria-label="סגירה" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-brand-bg text-brand-muted hover:text-brand-dark flex items-center justify-center cursor-pointer transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-brand-dark mb-1">שיתוף השאלון ב-QR</h3>
+            <p class="text-xs text-brand-muted mb-4">הדביקי כאן את קישור השאלון כדי ליצור ברקוד לסריקה בזמן ההצגה:</p>
+
+            <!-- שדה הזנת קישור -->
+            <div class="flex gap-2 mb-5">
+                <input id="qr-url-input" type="url" dir="ltr" placeholder="https://..." class="flex-1 text-xs px-3 py-2.5 rounded-xl border border-brand-primary/25 bg-brand-bg focus:outline-none focus:border-brand-primary text-left" />
+                <button onclick="generateQR()" class="px-4 py-2.5 rounded-xl bg-brand-dark text-white text-xs font-bold hover:opacity-90 cursor-pointer shrink-0">
+                    צור QR
+                </button>
+            </div>
+
+            <!-- אזור התצוגה של ה-QR -->
+            <div id="qrcode" class="flex justify-center items-center min-h-[176px] bg-brand-bg rounded-2xl p-4 border border-dashed border-brand-primary/25">
+                <span id="qr-placeholder" class="text-xs text-brand-muted">הקוד יופיע כאן</span>
+            </div>
+
+            <p id="qr-error" class="hidden text-xs text-rose-600 font-medium mt-2">נא להזין קישור תקין.</p>
+            <p class="text-[11px] text-brand-muted mt-4 leading-relaxed">
+                טיפ: לאחר העלאת הקובץ או שיתוף הדף, הדביקי את הקישור למעלה וסרקי מהטלפון כדי לבדוק.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // מאגר 6 השאלות של השאלון (4 השאלות שהמשתמשת שלחה + 2 שאלות מהמצגת)
+        const questions = [
+            {
+                text: "בזמן הווסת עדיף להימנע לחלוטין מפעילות גופנית.",
+                correctAnswer: "מיתוס",
+                explanation: "מיתוס! פעילות גופנית אפשרית גם בזמן הווסת, בהתאם לתחושה וליכולת האישית. אצל חלק מהנשים היא אף עשויה להקל על כאבים."
+            },
+            {
+                text: "כל הנשים חוות ירידה בביצועים הגופניים בשלב הלוטאלי.",
+                correctAnswer: "מיתוס",
+                explanation: "מיתוס! אין עדות להשפעה אובייקטיבית אחידה ועקבית של שלב המחזור על הביצועים של כלל הנשים."
+            },
+            {
+                text: "הליכה ואימוני התנגדות יכולים לסייע בשמירה על בריאות העצם.",
+                correctAnswer: "עובדה",
+                explanation: "עובדה! פעילות נושאת משקל ואימוני התנגדות תורמים לבריאות העצם."
+            },
+            {
+                text: "כדי להפיק תועלת בריאותית מפעילות גופנית חייבים להתאמן לפחות שעה ברצף.",
+                correctAnswer: "מיתוס",
+                explanation: "מיתוס! גם פעילות קצרה מועילה. אפשר לצבור פעילות לאורך השבוע ולהתקדם בהדרגה."
+            },
+            {
+                text: "פעילות גופנית סדירה מפחיתה את הסיכון לחלות בסרטן השד לפני גיל המעבר.",
+                correctAnswer: "עובדה",
+                explanation: "עובדה! לפי נתוני מחקרים, נשים שעוסקות בפעילות גופנית נמצאות בסיכון נמוך בכ-10% לחלות בסרטן השד לפני גיל המעבר."
+            },
+            {
+                text: "רוב הנשים בישראל ובעולם עומדות בהמלצות לפעילות גופנית, ואין פער בינן לבין גברים.",
+                correctAnswer: "מיתוס",
+                explanation: "מיתוס! כ-31% מהנשים בישראל אינן עומדות בהמלצות ארגון הבריאות הבינלאומי (לעומת 25% מהגברים), ובמרבית מדינות ה-OECD נשים פעילות פחות מגברים."
+            }
+        ];
+
+        // משתני מצב (State) של השאלון
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnsweredCurrent = false;
+        let qrInstance = null;
+
+        // הפניות לאלמנטים ב-DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionCounter = document.getElementById('question-counter');
+        const scoreBadge = document.getElementById('score-badge');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const btnFact = document.getElementById('btn-fact');
+        const btnMyth = document.getElementById('btn-myth');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackStatus = document.getElementById('feedback-status');
+        const feedbackCorrectTag = document.getElementById('feedback-correct-tag');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const nextBtnText = document.getElementById('next-btn-text');
+
+        /**
+         * התחלת השאלון ממסך הפתיחה
+         */
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            welcomeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            quizScreen.classList.add('animate-fade-in');
+            renderQuestion();
+        }
+
+        /**
+         * הצגת השאלה הנוכחית ואיפוס מצב הכפתורים והמשוב
+         */
+        function renderQuestion() {
+            hasAnsweredCurrent = false;
+            const q = questions[currentQuestionIndex];
+
+            // עדכון מונה, ניקוד וסרגל התקדמות
+            questionCounter.textContent = `שאלה ${currentQuestionIndex + 1} מתוך ${questions.length}`;
+            scoreBadge.textContent = `ניקוד: ${score}`;
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // עדכון טקסט השאלה עם אנימציה קלה
+            questionText.classList.remove('animate-fade-in');
+            void questionText.offsetWidth; // טריק להפעלה מחדש של האנימציה
+            questionText.textContent = q.text;
+            questionText.classList.add('animate-fade-in');
+
+            // איפוס סגנון כפתורי הבחירה
+            resetButtonStyles(btnFact);
+            resetButtonStyles(btnMyth);
+            btnFact.disabled = false;
+            btnMyth.disabled = false;
+
+            // הסתרת תיבת המשוב
+            feedbackBox.classList.add('hidden');
+
+            // עדכון טקסט כפתור המעבר
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtnText.textContent = 'לסיכום התוצאות';
+            } else {
+                nextBtnText.textContent = 'לשאלה הבאה';
+            }
+        }
+
+        /**
+         * איפוס עיצוב לכפתור עובדה/מיתוס
+         */
+        function resetButtonStyles(btn) {
+            btn.className = "btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-brand-primary/20 bg-white text-brand-text font-bold text-lg hover:border-brand-primary hover:bg-brand-light/50 focus:outline-none cursor-pointer shadow-sm";
+        }
+
+        /**
+         * טיפול בבחירת תשובה על ידי המשתמשת
+         */
+        function selectAnswer(chosen) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const q = questions[currentQuestionIndex];
+            const isCorrect = (chosen === q.correctAnswer);
+
+            // נעילת הכפתורים לאחר הבחירה
+            btnFact.disabled = true;
+            btnMyth.disabled = true;
+
+            const chosenBtn = chosen === 'עובדה' ? btnFact : btnMyth;
+            const otherBtn = chosen === 'עובדה' ? btnMyth : btnFact;
+
+            // עדכון ניקוד והדגשת הכפתור שנבחר
+            if (isCorrect) {
+                score++;
+                scoreBadge.textContent = `ניקוד: ${score}`;
+                chosenBtn.className = "btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-lg shadow-sm";
+                otherBtn.className = "btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-gray-100 bg-gray-50 text-gray-400 font-bold text-lg opacity-60";
+
+                // עיצוב תיבת משוב לתשובה נכונה
+                feedbackBox.className = "mt-6 p-5 rounded-2xl border border-emerald-200 bg-emerald-50/70 animate-fade-in";
+                feedbackIcon.className = "w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0";
+                feedbackIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+                feedbackStatus.textContent = "צדקת!";
+                feedbackStatus.className = "font-extrabold text-base text-emerald-800";
+                feedbackCorrectTag.textContent = q.correctAnswer;
+                feedbackCorrectTag.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900";
+                feedbackExplanation.className = "text-sm sm:text-base leading-relaxed mt-1 text-emerald-950";
+            } else {
+                chosenBtn.className = "btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-900 font-bold text-lg shadow-sm";
+                // הדגשה עדינה של התשובה הנכונה
+                otherBtn.className = "btn-choice flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50/50 text-emerald-900 font-bold text-lg";
+
+                // עיצוב תיבת משוב לתשובה שגויה
+                feedbackBox.className = "mt-6 p-5 rounded-2xl border border-rose-200 bg-rose-50/70 animate-fade-in";
+                feedbackIcon.className = "w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0";
+                feedbackIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                feedbackStatus.textContent = "לא בדיוק...";
+                feedbackStatus.className = "font-extrabold text-base text-rose-800";
+                feedbackCorrectTag.textContent = `התשובה הנכונה: ${q.correctAnswer}`;
+                feedbackCorrectTag.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200/80 text-rose-900";
+                feedbackExplanation.className = "text-sm sm:text-base leading-relaxed mt-1 text-rose-950";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            // גלילה חלקה במסכים קטנים כדי שהמשוב יופיע מיד
+            setTimeout(() => {
+                feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 60);
+        }
+
+        /**
+         * מעבר לשאלה הבאה או למסך הסיכום
+         */
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * הצגת מסך הסיכום והציון הסופי
+         */
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            document.getElementById('final-score-num').textContent = score;
+            document.getElementById('result-subtitle').textContent = `ענית נכון על ${score} מתוך ${questions.length} שאלות!`;
+
+            const titleEl = document.getElementById('result-title');
+            if (score === questions.length) {
+                titleEl.textContent = "אלופה! ניקוד מושלם!";
+            } else if (score >= 4) {
+                titleEl.textContent = "כל הכבוד! ידע מרשים!";
+            } else {
+                titleEl.textContent = "יופי של התחלה!";
+            }
+        }
+
+        /**
+         * איפוס השאלון והתחלה מחדש
+         */
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        /**
+         * פתיחת מודאל קוד ה-QR והזנת הכתובת הנוכחית אם זמינה
+         */
+        function openQrModal() {
+            const modal = document.getElementById('qr-modal');
+            const input = document.getElementById('qr-url-input');
+            modal.classList.remove('hidden');
+
+            // אם העמוד רץ על כתובת אינטרנט אמיתית, נמלא אותה אוטומטית
+            if (!input.value && window.location.href.startsWith('http')) {
+                input.value = window.location.href;
+                generateQR();
+            }
+        }
+
+        /**
+         * סגירת מודאל ה-QR
+         */
+        function closeQrModal(event) {
+            if (!event || event.target.id === 'qr-modal') {
+                document.getElementById('qr-modal').classList.add('hidden');
+            }
+        }
+
+        /**
+         * יצירת תמונת ברקוד QR מתוך הקישור שהוזן
+         */
+        function generateQR() {
+            const input = document.getElementById('qr-url-input').value.trim();
+            const container = document.getElementById('qrcode');
+            const errorEl = document.getElementById('qr-error');
+
+            if (!input || !input.startsWith('http')) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+            container.innerHTML = '';
+
+            try {
+                qrInstance = new QRCode(container, {
+                    text: input,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#8c4a58",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                errorEl.textContent = "אירעה שגיאה ביצירת הברקוד. נסי שוב.";
+                errorEl.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
